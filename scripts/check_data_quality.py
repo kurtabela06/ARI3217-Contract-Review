@@ -7,6 +7,7 @@ import pandas as pd
 from contract_review.chunking import make_chunks
 from contract_review.data import load_cuad
 from contract_review.labelling import label_chunks
+from contract_review.validation import invalid_annotation_offsets
 
 
 def main():
@@ -33,12 +34,7 @@ def main():
         ["contract_id", "category", "start", "end"]
     ).sum())
 
-    text_lengths = contracts.set_index("contract_id").text.str.len()
-    invalid_offsets = (
-        (spans.start < 0)
-        | (spans.end <= spans.start)
-        | (spans.end > spans.contract_id.map(text_lengths))
-    )
+    invalid_offsets = invalid_annotation_offsets(contracts, spans)
 
     findings = pd.DataFrame([
         {
