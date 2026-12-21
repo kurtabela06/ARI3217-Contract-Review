@@ -163,3 +163,28 @@ checkpoint.
 Keep datasets, fitted bundles, credentials and excerpt-containing outputs out of
 new commits. [ADR 002](docs/decisions/002-notebook-output-policy.md) records the
 approved exception for supplied notebook examples already present in Git history.
+
+## RD2 — CI and registry-based serving
+
+- [MLflow and rollback evidence](docs/rd2-mlflow-evidence.md)
+- [Peer-reviewed model card](docs/rd2-model-card.md)
+
+`make ci` runs linting, tests, CUAD validation, and the frozen holdout
+quality gate. The main-branch publishing workflow pushes the gated image
+to GHCR with the exact fitted bundle that passed the gate.
+
+For the registry-based demo, use the local `.env.mlflow` and the MLflow
+registry with a verified `contract-review@champion` alias. Start the stack:
+
+```bash
+docker compose --env-file .env.mlflow \
+  -f compose.mlflow.yaml -f compose.registry-api.yaml \
+  -p contract-review-mlflow up -d --build
+
+curl -fsS --retry 15 --retry-all-errors --retry-delay 2 \
+  http://127.0.0.1:18889/ready
+```
+
+Compose builds the `registry` target locally. This image loads the fitted
+bundle from MLflow at startup. To roll back, move the `champion` alias to
+the previous verified version, restart `registry-api`, and check `/ready`.
