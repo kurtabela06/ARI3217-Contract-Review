@@ -8,3 +8,7 @@ max_features: 150000
 
 review_budget: 20
 target_recall: 0.80
+
+# Filing years have annual precision. Keep this lock aligned with the frozen reference.
+holdout_start_year: 2015
+holdout_sha256: "2bacdfa7ef4ddf4505f655be8c8c9f80e3a5782cbe32a83f4abd145e5505078c"

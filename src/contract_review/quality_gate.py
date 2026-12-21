@@ -37,6 +37,12 @@ def evaluate(args, tracking=None):
         Path("evidence/temporal-evaluation-summary.json").read_text(encoding="utf-8")
     )
 
+    expected_period = f"{settings['holdout_start_year']} onwards"
+    if expected_period != reference["periods"]["test"]:
+        raise SystemExit("GATE ERROR: configured holdout start differs from the frozen reference.")
+    if settings["holdout_sha256"] != reference["holdout_sha256"]:
+        raise SystemExit("GATE ERROR: configured holdout hash differs from the frozen reference.")
+
     budget = settings["review_budget"]
     target = settings["target_recall"]
     if budget != reference["review_budget"]:

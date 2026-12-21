@@ -167,7 +167,7 @@ approved exception for supplied notebook examples already present in Git history
 ## RD2 — CI and registry-based serving
 
 - [MLflow and rollback evidence](docs/rd2-mlflow-evidence.md)
-- [Peer-reviewed model card](docs/rd2-model-card.md)
+- [Version 1 model card](docs/rd2-model-card.md)
 
 `make ci` runs linting, tests, CUAD validation, and the frozen holdout
 quality gate. The main-branch publishing workflow pushes the gated image
