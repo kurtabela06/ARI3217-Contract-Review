@@ -1,4 +1,4 @@
-# ADR 003 — Release checks and monitoring
+# ADR 004 — Release checks and monitoring
 
 Status: accepted for the Contract Review Assistant prototype.
 
@@ -30,7 +30,7 @@ and 22.12–27.44% for relevance. Resample 214 whole families with replacement
 opportunities, then take the 2.5th and 97.5th percentiles across draws.
 The cutoff applies to measured recall. The interval quantifies uncertainty.
 
-The [80% gate passed](https://github.com/kurtabela06/ARI3217-Contract-Review/actions/runs/50853990891).
+The [80% gate passed](https://github.com/kurtabela06/ARI3217-Contract-Review/actions/runs/50862598477).
 A [deliberate 90% test failed](https://github.com/kurtabela06/ARI3217-Contract-Review/actions/runs/50806380042)
 before packaging. The stricter cutoff required 713 detections. Reconsider
 the target if lawyers find that missed risks regularly change signing advice.
@@ -40,7 +40,7 @@ the target if lawyers find that missed risks regularly change signing advice.
 Total variation is half the sum of absolute differences in agreement-type
 proportions between each period and training. It reached 87.27% in 2020
 with 85.06% recall. Recall was lowest in 2017 at 81.33% with 59.54% variation.
-All earlier years than 2020 stayed below 60% variation. Investigate monthly
+All years before 2020 stayed below 60% variation. Investigate monthly
 variation at or above 70% and check lawyer-audited recall independently.
 The [annual results](../../evidence/rd2-comparison.json) inform the threshold.
 Monthly performance still needs validation.

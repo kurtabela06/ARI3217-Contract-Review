@@ -11,6 +11,13 @@
 Prioritise cited passages for a lawyer conducting pre-signing contract review.
 The lawyer verifies each highlight in context and owns the decision.
 
+## Data and scope
+
+CUAD contains commercial agreements from US SEC EDGAR filings. The labels
+reflect US drafting practices. The 14 priority categories are a triage
+assumption. Their relevance depends on the client and the transaction.
+The assistant provides review support. The lawyer supplies legal advice.
+
 ## Evaluation
 
 The frozen filing-year evaluation uses contracts filed before 2010 for training,
@@ -42,6 +49,11 @@ A franchise family is a contract group that includes at least one agreement
 classified as franchise. The supplied notebook treats franchise agreements as
 a separate holdout, so their families are excluded from this filing-year
 evaluation.
+
+The [category results](https://github.com/kurtabela06/ARI3217-Contract-Review/blob/84cee29cfae8dfc2777ed159c42fcf9257114f4a/evidence/temporal-category-results.csv)
+show fewer than ten positive test contracts for four categories, including
+seven for Most Favored Nation. Aggregate recall can hide misses on those
+rare categories. Verify these obligations against the original agreement.
 
 ## Monitoring plan
 

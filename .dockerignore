@@ -26,3 +26,10 @@ var
 submission/
 **/batch-review-packs.jsonl
 **/batch-review-packs.partial
+
+# Local tracking and tooling state
+mlruns/
+mlartifacts/
+mlflow.db
+mlflow.db-*
+.ruff_cache/

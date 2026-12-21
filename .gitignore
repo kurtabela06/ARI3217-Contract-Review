@@ -23,3 +23,10 @@ kaggle.json
 # Local batch review packs can contain contract excerpts
 batch-review-packs.jsonl
 batch-review-packs.partial
+
+# Local tracking and tooling state
+/mlruns/
+/mlartifacts/
+/mlflow.db
+/mlflow.db-*
+/.ruff_cache/
