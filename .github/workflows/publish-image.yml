@@ -1,0 +1,42 @@
+name: Publish Contract Review image
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.14.4'
+
+      - name: Install project and CI tools
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements.txt -r requirements-ci.txt
+          .venv/bin/python -m pip install --no-deps -e .
+
+      - name: Set the image tag
+        run: |
+          version=$(python -c 'import tomllib; print(tomllib.loads(open("pyproject.toml", encoding="utf-8").read())["project"]["version"])')
+          echo "RELEASE_IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}:${version}-${GITHUB_SHA:0:12}" >> "$GITHUB_ENV"
+
+      - name: Run checks and build the verified image
+        run: make ci IMAGE="$RELEASE_IMAGE"
+
+      - name: Publish the verified image
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$RELEASE_IMAGE"
