@@ -7,4 +7,4 @@ negative_sample: 0.25
 max_features: 150000
 
 review_budget: 20
-target_recall: 0.80
+target_recall: 0.90
