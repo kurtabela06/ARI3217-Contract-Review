@@ -1,0 +1,136 @@
+{
+  "git_commit": "20c356cf515d5efca86d3ebea1117026d8d658a9",
+  "git_worktree_dirty": false,
+  "method_sha256": "636b124ab0c8b91452a52d3f692c0f39b1b52c57b4ef7777edfbdb6dc4adda37",
+  "cuad_contracts_sha256": "e949eaf8ef3492f5998d2d99f25b0693e2be9ec1790c5053187b48c4513c9b28",
+  "cuad_spans_sha256": "27183b8cd9053dc4433ee22c45587a830beee43a8282c44cb3952353b40e68f5",
+  "cuad_questions_sha256": "95d52a44219bbdae7862068b8885bbb323d4aae789ff937aa34ca670660c1b86",
+  "baseline": {
+    "run_id": "f0c74feaeeac4e398d2c8514f7401a26",
+    "holdout_sha256": "c123abd3dad0e865230977950252b8b4d3c5cd076ab018aba8dfb2d471198d66",
+    "contracts": 99,
+    "found": 316,
+    "present": 359,
+    "recall": 0.8802228412256268,
+    "on_target": 506,
+    "highlights": 1925,
+    "on_target_rate": 0.26285714285714284,
+    "ten_passage_comparator": {
+      "contracts": 99,
+      "found": 278,
+      "present": 359,
+      "recall": 0.7743732590529248,
+      "on_target": 412,
+      "highlights": 984,
+      "on_target_rate": 0.4186991869918699
+    }
+  },
+  "temporal": {
+    "run_id": "eec73d6254444614824f5409fdac44f8",
+    "holdout_sha256": "2bacdfa7ef4ddf4505f655be8c8c9f80e3a5782cbe32a83f4abd145e5505078c",
+    "contracts": 220,
+    "found": 677,
+    "present": 792,
+    "recall": 0.8547979797979798,
+    "on_target": 1047,
+    "highlights": 4233,
+    "on_target_rate": 0.24734231041814317,
+    "ten_passage_comparator": {
+      "contracts": 220,
+      "found": 593,
+      "present": 792,
+      "recall": 0.7487373737373737,
+      "on_target": 814,
+      "highlights": 2156,
+      "on_target_rate": 0.37755102040816324
+    },
+    "matches_archived_counts_by_contract": true,
+    "families": 214,
+    "recall_ci95": [
+      0.8236775042162706,
+      0.8863353361198189
+    ],
+    "on_target_ci95": [
+      0.221159371819929,
+      0.2744036814389042
+    ],
+    "training_services": 0,
+    "periods": {
+      "2015": {
+        "tv": 0.5760869565217392,
+        "services": 0,
+        "contracts": 16,
+        "found": 48,
+        "present": 58,
+        "recall": 0.8275862068965517,
+        "on_target": 55,
+        "highlights": 320,
+        "on_target_rate": 0.171875
+      },
+      "2016": {
+        "tv": 0.5970496894409938,
+        "services": 0,
+        "contracts": 14,
+        "found": 23,
+        "present": 27,
+        "recall": 0.8518518518518519,
+        "on_target": 32,
+        "highlights": 267,
+        "on_target_rate": 0.1198501872659176
+      },
+      "2017": {
+        "tv": 0.5953557312252964,
+        "services": 0,
+        "contracts": 22,
+        "found": 61,
+        "present": 75,
+        "recall": 0.8133333333333334,
+        "on_target": 98,
+        "highlights": 437,
+        "on_target_rate": 0.2242562929061785
+      },
+      "2018": {
+        "tv": 0.43774703557312256,
+        "services": 0,
+        "contracts": 22,
+        "found": 84,
+        "present": 93,
+        "recall": 0.9032258064516129,
+        "on_target": 135,
+        "highlights": 434,
+        "on_target_rate": 0.31105990783410137
+      },
+      "2019": {
+        "tv": 0.5976129582267689,
+        "services": 0,
+        "contracts": 51,
+        "found": 199,
+        "present": 231,
+        "recall": 0.8614718614718615,
+        "on_target": 315,
+        "highlights": 1008,
+        "on_target_rate": 0.3125
+      },
+      "2020": {
+        "tv": 0.8726544622425629,
+        "services": 28,
+        "contracts": 95,
+        "found": 262,
+        "present": 308,
+        "recall": 0.8506493506493507,
+        "on_target": 412,
+        "highlights": 1767,
+        "on_target_rate": 0.23316355404640635
+      }
+    },
+    "contract_8": {
+      "contracts": 1,
+      "found": 7,
+      "present": 11,
+      "recall": 0.6363636363636364,
+      "on_target": 12,
+      "highlights": 20,
+      "on_target_rate": 0.6
+    }
+  }
+}

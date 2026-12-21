@@ -43,6 +43,20 @@ classified as franchise. The supplied notebook treats franchise agreements as
 a separate holdout, so their families are excluded from this filing-year
 evaluation.
 
+## Monitoring plan
+
+Each month, legal operations should compare intake by agreement type against
+the pre-2010 training mix. Investigate total variation of at least 70%.
+Obtain agreement types at intake and sample full agreements for independent
+lawyer review. The current service dashboard tracks traffic, latency and
+input length. Measuring recall also requires those independent labels.
+
+Investigate the first monthly red-flag recall result below 80% at 20 passages.
+Start a retraining trial after two consecutive audited months below 80%.
+A month with no labelled risks has undefined recall and needs further sampling.
+Only the release engineer may move `champion` after legal operations approves
+the candidate. Verify readiness and a synthetic review after every switch.
+
 ## Serving and rollback
 
 At startup, the API resolves the MLflow `champion` alias and verifies the fitted
@@ -50,14 +64,14 @@ bundle's fingerprint. `/ready` reports the loaded registry version. The
 rollback demonstration verified version 1, then version 2, then version 1
 again through `/ready`, with the same Docker image throughout.
 
-Before moving \`champion\`, check that the target version has a finished
-source run with \`gate_result=PASS\`, that its bundle is compatible with the
+Before moving `champion`, check that the target version has a finished
+source run with `gate_result=PASS`, that its bundle is compatible with the
 deployed API, and that the downloaded file matches the recorded fingerprint.
 Version 1 was the previously verified fallback in this demonstration.
 
-## Peer review
+## Model card revisions
 
-The reviewer found the intended use, the lawyer's responsibility, and the
-rollback sequence clear. They asked for the measured on-target rate and its
-scoring rule, an explanation of the franchise-family exclusion, and a way to
-identify a suitable rollback target. The card now addresses all three points.
+The revised card includes the measured on-target rate and its scoring rule,
+explains the franchise-family exclusion and describes how to verify a
+rollback target. The monitoring plan records the release responsibilities
+and the conditions for investigation and retraining.
