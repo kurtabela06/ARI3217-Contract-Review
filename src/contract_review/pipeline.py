@@ -15,7 +15,10 @@ from contract_review.features import (
 )
 from contract_review.knowledge import knowledge_queries
 from contract_review.labelling import label_chunks
-from contract_review.validation import validate_clause_coverage
+from contract_review.validation import (
+    invalid_annotation_offsets,
+    validate_clause_coverage,
+)
 from contract_review.metadata import contract_type, filing_year
 from contract_review.model import calibrate, fit_linear
 from contract_review.scoring import select_knowledge_weight
@@ -39,6 +42,9 @@ def run_pipeline(
     """Run the supplied full-data classifier and knowledge blend."""
     logger.info("Loading contract dataset")
     contracts, spans, questions = load_cuad(data_dir)
+    invalid_count = int(invalid_annotation_offsets(contracts, spans).sum())
+    if invalid_count:
+        raise ValueError(f"{invalid_count} annotations have invalid offsets or contract IDs.")
     logger.info("Loaded %d contracts and %d annotations", len(contracts), len(spans))
     categories = questions.category.tolist()
 

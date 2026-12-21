@@ -1,0 +1,29 @@
+name: Contract Review CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.14.4'
+
+      - name: Install project and CI tools
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements.txt -r requirements-ci.txt
+          .venv/bin/python -m pip install --no-deps -e .
+
+      - name: Run checks and build the verified image
+        run: make ci
