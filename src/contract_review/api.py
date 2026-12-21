@@ -3,6 +3,7 @@
 import sqlite3
 import hashlib
 import logging
+import os
 import uuid
 from pathlib import Path
 
@@ -21,12 +22,32 @@ settings = load_settings()
 setup_logging(settings["log_level"])
 logger = logging.getLogger(__name__)
 
-model_path = Path(settings["model_path"])
-bundle = load_bundle(model_path)
-bundle_sha = hashlib.sha256(model_path.read_bytes()).hexdigest()
-model_version = f'{bundle["package_version"]}:{bundle_sha[:12]}'
+model_source = os.environ.get("CONTRACT_REVIEW_MODEL_SOURCE", "file")
+registry_version = None
+bundle = None
+model_version = None
 
-logger.info("Loaded serving bundle version %s", model_version)
+if model_source == "registry":
+    from contract_review.registry import load_registered_bundle
+
+    try:
+        bundle, registry_version, bundle_sha = load_registered_bundle(
+            os.environ["MLFLOW_TRACKING_URI"], "contract-review"
+        )
+    except Exception:
+        logger.exception("Could not load the MLflow champion")
+    else:
+        model_version = f"contract-review/{registry_version}:{bundle_sha[:12]}"
+elif model_source == "file":
+    model_path = Path(settings["model_path"])
+    bundle = load_bundle(model_path)
+    bundle_sha = hashlib.sha256(model_path.read_bytes()).hexdigest()
+    model_version = f'{bundle["package_version"]}:{bundle_sha[:12]}'
+else:
+    raise ValueError(f"Unknown model source: {model_source}")
+
+if model_version is not None:
+    logger.info("Loaded serving bundle version %s", model_version)
 
 app = FastAPI(title="Contract Review Assistant")
 install_monitoring(app)
@@ -40,8 +61,25 @@ def health():
     return {"status": "ok", "model_version": model_version}
 
 
+def require_model():
+    if bundle is None:
+        raise HTTPException(status_code=503, detail="Review model is unavailable.")
+
+
+@app.get("/ready")
+def ready():
+    require_model()
+    return {
+        "status": "ready",
+        "model_source": model_source,
+        "registry_version": registry_version,
+        "model_version": model_version,
+    }
+
+
 @app.post("/review")
 def review(item: ReviewRequest):
+    require_model()
     if not item.text.strip():
         raise HTTPException(
             status_code=422,

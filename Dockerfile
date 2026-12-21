@@ -21,6 +21,10 @@ CMD ["uvicorn", "contract_review.api:app", "--host", "0.0.0.0", "--port", "8888"
 FROM runtime AS gated
 COPY --from=gated_model model.joblib /app/models/model.joblib
 
+FROM runtime AS registry
+COPY requirements-tracking.txt .
+RUN pip install --no-cache-dir -r requirements-tracking.txt
+
 FROM runtime AS standalone
 RUN contract-train \
     && rm -rf /app/data /root/.cache/kagglehub

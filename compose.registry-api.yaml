@@ -1,0 +1,17 @@
+services:
+  registry-api:
+    build:
+      context: .
+      target: registry
+    image: contract-review:rd2-registry
+    environment:
+      CONTRACT_REVIEW_MODEL_SOURCE: registry
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      REVIEW_DB_PATH: /app/var/reviews.sqlite3
+    ports:
+      - "127.0.0.1:18889:8888"
+    volumes:
+      - registry-review-records:/app/var
+
+volumes:
+  registry-review-records:
