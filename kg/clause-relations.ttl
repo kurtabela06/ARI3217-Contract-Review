@@ -1,0 +1,17 @@
+@prefix cr: <https://ari3217.example/contract-review#> .
+
+cr:Competitive_Restriction_Exception cr:exceptionTo
+    cr:Non_Compete, cr:Exclusivity, cr:No_Solicit_Of_Customers .
+
+cr:Non_Transferable_License cr:refines cr:License_Grant .
+cr:Affiliate_License_Licensor cr:refines cr:License_Grant .
+cr:Affiliate_License_Licensee cr:refines cr:License_Grant .
+cr:Irrevocable_Or_Perpetual_License cr:refines cr:License_Grant .
+
+cr:Uncapped_Liability cr:contrastsWith cr:Cap_On_Liability .
+cr:Change_Of_Control cr:relatedTo cr:Anti_Assignment .
+
+cr:Notice_Period_To_Terminate_Renewal cr:dependsOn cr:Renewal_Term .
+cr:Renewal_Term cr:dependsOn cr:Expiration_Date .
+cr:Expiration_Date cr:dependsOn cr:Effective_Date .
+cr:Effective_Date cr:dependsOn cr:Agreement_Date .
