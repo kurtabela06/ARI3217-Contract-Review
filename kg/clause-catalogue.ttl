@@ -229,6 +229,7 @@ cr:Joint_Ip_Ownership a cr:ClauseCategory ;
     cr:tier "review" .
 
 cr:License_Grant a cr:ClauseCategory ;
+    skos:definition "Does the contract contain a license granted by one party to its counterparty?" ;
     skos:prefLabel "License Grant" ;
     cr:answerFormat "Yes/No" ;
     cr:inGroup cr:group4 ;

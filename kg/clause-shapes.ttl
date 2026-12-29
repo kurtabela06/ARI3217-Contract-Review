@@ -11,6 +11,7 @@ cr:CategoryShape a sh:NodeShape ;
     ] ;
     sh:property [
         sh:path skos:definition ;
+        sh:minLength 1 ;
         sh:minCount 1 ;
         sh:maxCount 1
     ] ;
