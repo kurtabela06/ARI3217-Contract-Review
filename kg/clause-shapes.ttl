@@ -1,0 +1,32 @@
+@prefix cr: <https://ari3217.example/contract-review#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+cr:CategoryShape a sh:NodeShape ;
+    sh:targetClass cr:ClauseCategory ;
+    sh:property [
+        sh:path skos:prefLabel ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path skos:definition ;
+        sh:minLength 1 ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path cr:tier ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "metadata" "review" "red flag" )
+    ] ;
+    sh:property [
+        sh:path cr:inGroup ;
+        sh:maxCount 1 ;
+        sh:class cr:Group
+    ] ;
+    sh:property [
+        sh:path cr:keyword ;
+        sh:minCount 3
+    ] .
